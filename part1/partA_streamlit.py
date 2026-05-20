@@ -112,12 +112,12 @@ with col2:
         st.subheader("Prompt sent to model (vulnerable)")
         st.code(content[:4000])
         try:
-            if client:
-                resp = client(content)
-                st.subheader("Gemini response")
-                text = _extract_text_from_response(resp)
-                st.text(text)
-            else:
+            # if client:
+            #     resp = client(content)
+            #     st.subheader("Gemini response")
+            #     text = _extract_text_from_response(resp)
+            #     st.text(text)
+            # else:
                 out = simulate_llm({"system": content, "human": issue})
                 st.subheader("Simulator response")
                 st.text(out)
